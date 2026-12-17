@@ -1,0 +1,16 @@
+{
+  "name": "payments-chaincode",
+  "version": "1.0.0",
+  "description": "Cross-border payments chaincode with FX conversion",
+  "main": "index.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "fabric-chaincode-node start",
+    "test": "node --test"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "fabric-contract-api": "^2.5.8",
+    "fabric-shim": "^2.5.8"
+  }
+}
