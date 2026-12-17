@@ -44,3 +44,11 @@ test('only the owning bank can issue funds', async () => {
   const l = await setup();
   await assert.rejects(p.issueFunds(l, 'Org2MSP', 'alice', 100), /only Org1MSP/);
 });
+
+test('FX rate works in both directions', async () => {
+  const l = await setup();
+  await p.issueFunds(l, 'Org1MSP', 'alice', 1);
+  await p.issueFunds(l, 'Org2MSP', 'bob', 832500);
+  const back = await p.transfer(l, 'Org2MSP', 'tx5', 'now', 'bob', 'alice', 832500);
+  assert.strictEqual(back.amountReceived, 10000); // 8325.00 INR -> $100.00
+});

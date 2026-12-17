@@ -26,6 +26,11 @@ app.post('/api/accounts/:id/issue', wrap(async (req, res) => {
   await invoke(org(req), 'IssueFunds', req.params.id, req.body.amount);
   res.json({ ok: true });
 }));
+app.post('/api/fx', wrap(async (req, res) => {
+  const { from, to, rate } = req.body;
+  await invoke(org(req), 'SetFXRate', from, to, rate);
+  res.json({ ok: true });
+}));
 app.post('/api/transfer', wrap(async (req, res) => {
   const { from, to, amount } = req.body;
   res.json(await invoke(org(req), 'Transfer', from, to, amount));

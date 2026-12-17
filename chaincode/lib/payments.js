@@ -47,6 +47,8 @@ async function setFXRate(ledger, from, to, rate) {
   const r = Number(rate);
   if (!(r > 0) || from === to) throw new Error('rate must be positive and currencies must differ');
   await write(ledger, fxKey(from, to), { from, to, rate: r });
+  // Store the inverse too, so payments work in both directions.
+  await write(ledger, fxKey(to, from), { from: to, to: from, rate: 1 / r });
 }
 
 async function transfer(ledger, org, txId, timestamp, fromId, toId, amount) {

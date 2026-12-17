@@ -31,6 +31,8 @@ async function issue(id){const v=prompt('Amount to issue (demo mint)?');if(!v)re
   try{await post(`/api/accounts/${id}/issue`,{amount:Math.round(v*100)});say('Funds issued',1);load()}catch(e){say(e.message)}}
 $('#newAcct').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.currency=d.currency.toUpperCase();
   try{await post('/api/accounts',d);say('Account created',1);e.target.reset();load()}catch(x){say(x.message)}};
+$('#fx').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  try{await post('/api/fx',{from:d.from.toUpperCase(),to:d.to.toUpperCase(),rate:d.rate});say('FX rate set',1);e.target.reset();quote()}catch(x){say(x.message)}};
 $('#send').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
   try{const p=await post('/api/transfer',{from:d.from,to:d.to,amount:Math.round(d.amount*100)});
     say(`Sent ${money(p.amountSent,p.currencySent)}, received ${money(p.amountReceived,p.currencyReceived)} (tx ${p.id.slice(0,10)}...)`,1);load()}catch(x){say(x.message)}};

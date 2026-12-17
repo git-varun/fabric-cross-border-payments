@@ -16,6 +16,11 @@
 <input name="amount" type="number" step="0.01" min="0.01" placeholder="amount" required><button>Send</button></form>
 <div id="quote"></div></section>
 
+<section><h3>FX rate</h3>
+<form id="fx"><input name="from" placeholder="USD" maxlength="3" required> &rarr; <input name="to" placeholder="INR" maxlength="3" required>
+<input name="rate" type="number" step="any" min="0" placeholder="rate" required><button>Set rate</button>
+<small>(the inverse is stored automatically)</small></form></section>
+
 <section><h3>History <select id="histAcct"></select></h3>
 <table><thead><tr><th>Time</th><th>Tx</th><th>Balance</th></tr></thead><tbody id="hist"></tbody></table></section>
 
